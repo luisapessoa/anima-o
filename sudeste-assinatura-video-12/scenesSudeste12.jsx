@@ -211,7 +211,7 @@ function Editorial() {
 const RICONS = {
   city: 'M6 42 H42 M9 42 V18 H19 V42 M19 42 V8 H31 V42 M31 42 V24 H39 V42 M13 24 V26 M13 32 V34 M25 14 V16 M25 22 V24 M25 30 V32 M35 30 V32',
   rural: 'M4 42 C13 32 21 32 29 38 C34 34 39 33 44 36 M12 34 V24 M12 24 C7 24 6 14 12 11 C18 14 17 24 12 24 M36 10 m-5 0 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0',
-  family: 'M12 14 m-5 0 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 M36 14 m-5 0 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 M4 42 V31 C4 24 20 24 20 31 V34 M28 42 V31 C28 24 44 24 44 31 V34 M24 18 m-4.5 0 a4.5 4.5 0 1 0 9 0 a4.5 4.5 0 1 0 -9 0 M18 42 V34 H30 V42',
+  family: 'M12 14 m-5 0 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 M36 14 m-5 0 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 M4 42 V31 C4 24 20 24 20 31 V34 M28 34 V31 C28 24 44 24 44 31 V42 M24 18 m-4.5 0 a4.5 4.5 0 1 0 9 0 a4.5 4.5 0 1 0 -9 0 M18 42 V34 H30 V42',
 };
 /* ── 3 · verde: chips (círculo + retângulo de cantos opostos) + carro ─── */
 const ICONS = {
@@ -270,7 +270,7 @@ function LineText() {
         <div style={{ marginTop: 24, display: 'flex', flexWrap: 'wrap', gap: 14 }}>
           {sc.chips.map((ch, i) => {
             const p = back(lt, 2.3 + i * 0.25, 0.6);
-            return <div key={i} style={{ padding: '14px 30px', borderRadius: '32px 0 32px 0', background: YEL, color: TEAL, ...BOLD(42, 50), opacity: clamp(p, 0, 1), transform: `scale(${0.6 + 0.4 * p})`, transformOrigin: 'left center' }}>{ch}</div>;
+            return <div key={i} style={{ padding: '17px 30px 11px', borderRadius: '32px 0 32px 0', background: YEL, color: TEAL, ...BOLD(42, 50), opacity: clamp(p, 0, 1), transform: `scale(${0.6 + 0.4 * p})`, transformOrigin: 'left center' }}>{ch}</div>;
           })}
         </div>
       </div>
