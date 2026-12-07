@@ -219,6 +219,18 @@ h1,h2,h3,h4,p{margin:0}
 .forwhom__card{background:transparent;border:2px solid var(--lime);border-radius:16px;padding:24px 26px;min-height:126px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:17px;line-height:1.45;font-weight:500;text-wrap:balance;transition:background .25s ease,transform .25s ease}
 .forwhom__card:hover{background:var(--lime);transform:translateY(-2px)}
 
+/* ---------- case study ---------- */
+.case-wrap{background:var(--cream);padding:0 0 clamp(44px,4.6vw,64px)}
+.case{position:relative;background:var(--navy);border-radius:32px;padding:clamp(32px,3.6vw,52px) clamp(26px,3.2vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px 48px;align-items:center}
+.case__copy{order:1}
+.case__eyebrow{display:block;margin-bottom:14px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+.case h2{margin:0;font-size:clamp(20px,2.5vw,32px);line-height:1.18;font-weight:700;letter-spacing:-.022em;color:var(--lime);max-width:24ch;text-wrap:balance}
+.case__copy p{margin:16px 0 0;font-size:clamp(14.5px,1.6vw,16px);line-height:1.6;color:var(--cream);max-width:54ch;text-wrap:pretty}
+.case__tag{display:inline-block;margin-top:20px;padding:8px 18px;border:2px solid rgba(246,247,237,.3);border-radius:999px;font-size:12.5px;font-weight:600;letter-spacing:.01em;color:var(--cream)}
+.case__stat{order:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:rgba(188,254,136,.08);border:2px solid var(--lime);border-radius:24px;padding:clamp(26px,3vw,40px) 20px;min-height:190px}
+.case__stat-num{font-size:clamp(38px,6vw,64px);line-height:1;font-weight:700;letter-spacing:-.02em;color:var(--lime)}
+.case__stat-sub{margin-top:10px;font-size:13px;line-height:1.5;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--cream)}
+
 /* ---------- form ---------- */
 .form-section{background:var(--navy);padding:clamp(64px,7vw,104px) 0 clamp(40px,4.5vw,64px)}
 .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:48px 64px;align-items:start}
@@ -676,6 +688,24 @@ legend{padding:0;margin-bottom:2px;font-size:11px;font-weight:600;letter-spacing
       <div class="forwhom__card" data-reveal>Não possuem uma equipe específica para o produto.</div>
       <div class="forwhom__card" data-reveal>Querem ampliar sua atuação e desenvolver uma nova fonte de receita.</div>
       <div class="forwhom__card" data-reveal>Buscam uma metodologia estruturada, sem depender de tentativa e erro.</div>
+    </div>
+  </div>
+</section>
+
+<section class="case-wrap">
+  <div class="container">
+    <div class="case" data-reveal>
+      <div class="case__copy">
+        <span class="case__eyebrow">Case de sucesso</span>
+        <h2>De vendas esporádicas ao Top 5 regional do Sign&amp;Drive</h2>
+        <p>A Cacel, concessionária Volkswagen de São João del-Rei, já comercializava carros por assinatura, mas os pedidos aconteciam de forma esporádica.</p>
+        <p>Com a implantação da Operação 360º, a loja passou a contar com uma equipe dedicada à divulgação da modalidade e ao acompanhamento de cada negociação. Em setembro de 2026, a Cacel chegou ao Top 5 em vendas de carros por assinatura Sign&amp;Drive na regional de Belo Horizonte.</p>
+        <span class="case__tag">Cacel — Concessionária Volkswagen · São João del-Rei (MG)</span>
+      </div>
+      <div class="case__stat" aria-hidden="true">
+        <span class="case__stat-num">Top 5</span>
+        <span class="case__stat-sub">Vendas Sign&amp;Drive<br>Regional Belo Horizonte<br>Set/2026</span>
+      </div>
     </div>
   </div>
 </section>
