@@ -138,8 +138,14 @@ function WindowVideo({ t }) {
   }, [t]);
   return (
     <foreignObject x="330" y="50" width="260" height="130" clipPath="url(#s13win)">
-      <video xmlns="http://www.w3.org/1999/xhtml" ref={ref} src="videos/tela2.mp4" muted playsInline preload="auto"
-        style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 29%', display: 'block' }}></video>
+      <div style={{ width: '100%', height: '100%', overflow: 'hidden', position: 'relative' }}>
+        {/* object-fit: cover só mostraria uma faixa vertical de 540px da fonte
+            (1080x1920) para preencher a largura inteira da janela, o que cortava
+            a testa dela. Dimensiona o vídeo manualmente para mostrar do topo do
+            quadro até a altura do queixo, mesmo sobrando margem nas laterais. */}
+        <video xmlns="http://www.w3.org/1999/xhtml" ref={ref} src="videos/tela2.mp4" muted playsInline preload="auto"
+          style={{ position: 'absolute', top: 0, left: 52, width: 156, height: 277, display: 'block' }}></video>
+      </div>
     </foreignObject>
   );
 }
