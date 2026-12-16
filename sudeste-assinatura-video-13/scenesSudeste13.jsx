@@ -139,7 +139,7 @@ function WindowVideo({ t }) {
   return (
     <foreignObject x="330" y="50" width="260" height="130" clipPath="url(#s13win)">
       <video xmlns="http://www.w3.org/1999/xhtml" ref={ref} src="videos/tela2.mp4" muted playsInline preload="auto"
-        style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}></video>
+        style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 29%', display: 'block' }}></video>
     </foreignObject>
   );
 }
