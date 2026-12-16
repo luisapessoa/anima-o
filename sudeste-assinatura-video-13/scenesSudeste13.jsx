@@ -127,8 +127,24 @@ function Wheel({ cx, rot }) {
     </g>
   );
 }
+/* vídeo visto através da janela: sincronizado com o próprio relógio da cena (t),
+   revelado pelo mesmo deslizar do vidro que já existia (sem opacidade extra). */
+function WindowVideo({ t }) {
+  const ref = React.useRef(null);
+  React.useEffect(() => {
+    const v = ref.current;
+    if (!v || v.readyState < 1) return;
+    if (Math.abs(v.currentTime - t) > 0.05) v.currentTime = t;
+  }, [t]);
+  return (
+    <foreignObject x="330" y="50" width="260" height="130" clipPath="url(#s13win)">
+      <video xmlns="http://www.w3.org/1999/xhtml" ref={ref} src="videos/tela2.mp4" muted playsInline preload="auto"
+        style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}></video>
+    </foreignObject>
+  );
+}
 /* open: 0 vidro fechado · 1 vidro aberto (interior preto) */
-function Car({ open, rot, pitch, beam }) {
+function Car({ open, rot, pitch, videoLt }) {
   const seam = { fill: 'none', stroke: '#8fa3a0', strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round' };
   return (
     <g>
@@ -159,6 +175,7 @@ function Car({ open, rot, pitch, beam }) {
         <path d={GLASS_R} fill="url(#s13glass)"></path><path d={GLASS_Q} fill="url(#s13glass)"></path>
         <path d="M 690 60 L 742 64 L 706 166 L 650 167 Z" fill="#ffffff" opacity="0.16"></path>
         <path d={GLASS_F} fill={BLACK}></path>
+        <WindowVideo t={videoLt} />
         <g clipPath="url(#s13win)">
           <g transform={`translate(${open * 14} ${open * 124})`}>
             <path d={GLASS_F} fill="url(#s13glass)"></path>
@@ -189,6 +206,7 @@ function Cover() {
   const zt = clamp((lt - (sc.dur - ZOOM)) / ZOOM, 0, 1), zp = zt * zt * (1.6 - 0.6 * zt);
   const z = Math.pow(20, zp), out = clamp(zt / 0.35, 0, 1), w = clamp((zp - 0.62) / 0.1, 0, 1);
   const open = easeIO(lt, sc.openAt || 2.5, 1.4);
+  const videoLt = Math.max(0, lt - (sc.openAt || 2.5));
   // chegada: entra pela direita, freia (leve mergulho da frente) e para na posição final
   const dx = (1 - ease(lt, 0.15, 1.9)) * 1660, st = lt - 1.45;
   const pitch = st > 0 ? -0.9 * Math.exp(-st * 4) * Math.sin(st * 8) : 0, rot = 12 + dx / (78 * CAR_K) * 180 / Math.PI;
@@ -202,7 +220,7 @@ function Cover() {
           <clipPath id="s13win"><path d={GLASS_F}></path></clipPath>
         </defs>
         <g transform={`translate(${EX} ${EY}) scale(${z}) translate(${-EX} ${-EY})`}>
-          <g transform={`translate(${CAR_X + dx} ${CAR_Y}) scale(${CAR_K})`}><Car open={open} rot={rot} pitch={pitch} /></g>
+          <g transform={`translate(${CAR_X + dx} ${CAR_Y}) scale(${CAR_K})`}><Car open={open} rot={rot} pitch={pitch} videoLt={videoLt} /></g>
         </g>
       </svg>
       <Logo kind="dark" opacity={1 - w} /><Logo kind="white" opacity={w} />
